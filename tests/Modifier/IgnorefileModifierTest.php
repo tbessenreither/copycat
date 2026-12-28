@@ -119,7 +119,7 @@ class IgnorefileModifierTest extends TestCase
             entries: ['tests/'],
             groupName: 'testgroup',
             fileName: '.dockerignore',
-        );
+        )['content'];
         ob_end_clean();
 
         $this->assertTrue(IgnoreFileModifier::hasGroup($content, 'testgroup'));
@@ -133,7 +133,7 @@ class IgnorefileModifierTest extends TestCase
             entries: ['tests/'],
             groupName: 'testgroup',
             fileName: '.dockerignore',
-        );
+        )['content'];
         ob_end_clean();
 
         $this->assertFalse(IgnoreFileModifier::hasGroup($content, 'othergroup'));
@@ -149,7 +149,7 @@ class IgnorefileModifierTest extends TestCase
             entries: ['tests/', '.github/'],
             groupName: 'testgroup',
             fileName: '.gitignore',
-        );
+        )['content'];
         $withoutGroup = IgnoreFileModifier::remove(
             fileContent: $withGroup,
             groupName: 'testgroup',
